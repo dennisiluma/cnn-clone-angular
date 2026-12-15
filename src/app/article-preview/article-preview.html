@@ -1,0 +1,50 @@
+@if (loading()) {
+<div class="previewLoading">Loading secure article preview...</div>
+} @else if (error() || !article()) {
+<div class="previewErrorContainer">
+    <h2>Preview Access Denied</h2>
+    <p>{{ error() || 'Unable to retrieve article preview.' }}</p>
+    <a routerLink="/author" class="backStudioBtn">Back to Author Studio</a>
+</div>
+} @else {
+<div class="previewContainer">
+    <div class="previewTopBar">
+        <span [class]="'statusPill ' + article()?.status?.toLowerCase()">
+            PREVIEW MODE: {{ article()?.status }}
+        </span>
+        <div class="previewTopBarActions">
+            <a [routerLink]="['/author/studio']" [queryParams]="{id: articleId()}" class="editDraftBtn">
+                Edit Article
+            </a>
+            <a routerLink="/author" class="backStudioBtn">
+                Back to Studio
+            </a>
+        </div>
+    </div>
+
+    <article class="previewArticleContent">
+        <div class="articleMetaHeader">
+            <span class="categoryBadge">{{ article()?.categoryName || 'General' }}</span>
+
+            <!-- Author Meta with Optional Circular Avatar -->
+            <div class="authorMetaWrapper">
+                @if (article()?.authorImageUrl; as authorImg) {
+                <img [src]="authorImg" [alt]="article()?.authorUsername || 'Author'" class="authorAvatar" />
+                }
+                <span>By {{ article()?.authorUsername || 'CNN Editorial' }}</span>
+            </div>
+        </div>
+
+        <h1 class="previewTitle">{{ article()?.title }}</h1>
+
+        @if (article()?.coverImageUrl; as coverImg) {
+        <div class="previewCoverWrapper">
+            <img [src]="coverImg" [alt]="article()?.title" class="previewCoverImg" />
+        </div>
+        }
+
+        <!-- Render HTML content generated from TipTap editor -->
+        <div class="previewBody" [innerHTML]="article()?.content"></div>
+    </article>
+</div>
+}

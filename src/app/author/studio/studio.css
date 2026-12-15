@@ -1,0 +1,200 @@
+.editorContainer {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.editorHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.editorHeader h1 {
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.publishActionBtn {
+    background-color: var(--cnn-red, #cc0000);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.editorForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.formGroup input[type="text"],
+.formGroup select {
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 4px;
+}
+
+.coverPreview img {
+    max-width: 200px;
+    max-height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.editorToolbarLabelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.insertImageBtn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tiptapToolbar {
+    display: flex;
+    gap: 6px;
+    background: #f4f4f4;
+    padding: 8px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border: 1px solid #ccc;
+    border-bottom: none;
+}
+
+.tiptapToolbar button {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tiptapToolbar button.is-active {
+    background: #111;
+    color: #fff;
+}
+
+.editorContentArea {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding: 16px;
+    min-height: 350px;
+    background: #fff;
+}
+
+.editorContentArea .ProseMirror {
+    outline: none;
+    min-height: 330px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.editorContentArea .ProseMirror img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 12px 0;
+}
+
+
+/* Notification Banners */
+.notificationBanner {
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    animation: fadeInOut 0.3s ease-in-out;
+}
+
+.successBanner {
+    background-color: #e6ffe6;
+    color: #008000;
+    border: 1px solid #b3ffb3;
+}
+
+.errorBanner {
+    background-color: #ffe6e6;
+    color: #cc0000;
+    border: 1px solid #ffb3b3;
+}
+
+/* Footer Action Buttons Container */
+.formFooterActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+    margin-bottom: 48px;
+}
+
+.publishActionBtn {
+    background-color: var(--cnn-red, #cc0000);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.publishActionBtn:hover {
+    background-color: #a00000;
+}
+
+.publishActionBtn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+
+.editorContentArea .ProseMirror img {
+    max-width: 500px !important;
+    width: 80% !important;
+    height: auto !important;
+    display: block;
+    margin: 16px auto;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+@keyframes fadeInOut {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

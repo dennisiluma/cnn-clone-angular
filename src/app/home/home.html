@@ -1,0 +1,77 @@
+<div class="homeContainer">
+    <!-- Search and Category Banner Header -->
+    <div class="homeHeaderBar">
+        <div class="headerTitleArea">
+            <h1>{{ categoryParam() ? categoryParam() + ' News' : 'Breaking News & Top Stories' }}</h1>
+            <p>Real-time updates, global insights, and investigative journalism.</p>
+        </div>
+        <form (submit)="handleSearchSubmit($event)" class="searchForm">
+            <input type="text" placeholder="Search news..." [ngModel]="keyword()" (ngModelChange)="keyword.set($event)"
+                name="keyword" />
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    
+
+    <div *ngIf="error()" class="homeError">{{ error() }}</div>
+
+    <div *ngIf="loading()" class="homeLoading">Loading latest headlines...</div>
+
+    <div *ngIf="!loading() && articles().length === 0" class="noArticles">
+        No articles found matching your criteria.
+    </div>
+
+    <ng-container *ngIf="!loading() && articles().length > 0">
+        <!-- Hero / Featured Lead Article -->
+        <div class="heroSection" *ngIf="!keyword() && !categoryParam() && featuredArticle()">
+            <div class="heroImageWrapper">
+                <img [src]="featuredArticle().coverImageUrl || 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=800&auto=format&fit=crop'"
+                    [alt]="featuredArticle().title" />
+            </div>
+            <div class="heroContent">
+                <span class="breakingBadge">Breaking News</span>
+                <h2>
+                    <a [routerLink]="['/articles', featuredArticle().slug]">
+                        {{ featuredArticle().title }}
+                    </a>
+                </h2>
+                <p>{{ featuredArticle().summary }}</p>
+
+                <!-- Hero Author Meta with Optional Circular Avatar -->
+                <div class="articleMeta authorMetaWrapper">
+                    <img *ngIf="featuredArticle().authorImageUrl" [src]="featuredArticle().authorImageUrl"
+                        [alt]="featuredArticle().authorUsername || 'Author'" class="authorAvatar" />
+                    <span>By {{ featuredArticle().authorUsername || 'CNN Editorial' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Feed for Remaining Stories -->
+        <div class="articlesGrid">
+            <ng-container *ngFor="let article of (!keyword() && !categoryParam() ? remainingArticles() : articles())">
+                <a [routerLink]="['/articles', article.slug]" class="articleCardLink">
+                    <div class="articleCard">
+                        <div class="cardImageWrapper">
+                            <img [src]="article.coverImageUrl || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&auto=format&fit=crop'"
+                                [alt]="article.title" />
+                            <span *ngIf="article.category?.name" class="categoryBadge">
+                                {{ article.category?.name }}
+                            </span>
+                        </div>
+                        <div class="cardContent">
+                            <h3>{{ article.title }}</h3>
+                            <p>{{ article.summary }}</p>
+
+                            <!-- Grid Card Author Meta with Optional Circular Avatar -->
+                            <div class="cardFooter authorMetaWrapper">
+                                <img *ngIf="article.authorImageUrl" [src]="article.authorImageUrl"
+                                    [alt]="article.authorUsername || 'Author'" class="authorAvatar" />
+                                <span>{{ article.authorUsername ? 'By ' + article.authorUsername : 'CNN Wire' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </ng-container>
+        </div>
+    </ng-container>
+</div>

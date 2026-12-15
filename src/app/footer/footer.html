@@ -1,0 +1,44 @@
+<footer class="footer">
+  <div class="footerContainer">
+    <div class="col">
+      <h4>World</h4>
+      <ul>
+        <li><a routerLink="/" [queryParams]="{category: 'Africa'}">Africa</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Americas'}">Americas</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Asia'}">Asia</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Europe'}">Europe</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Opinion</h4>
+      <ul>
+        <li><a routerLink="/" [queryParams]="{category: 'Columnists'}">Columnists</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Commentary'}">Commentary</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Letters'}">Letters</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Business</h4>
+      <ul>
+        <li><a routerLink="/" [queryParams]="{category: 'Markets'}">Markets</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Tech'}">Tech</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Media'}">Media</a></li>
+        <li><a routerLink="/" [queryParams]="{category: 'Success'}">Success</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>About CNN</h4>
+      <ul>
+        <li><a routerLink="/about">Transparency & Standards</a></li>
+        <li><a routerLink="/careers">Careers</a></li>
+        <li><a routerLink="/terms">Terms of Use</a></li>
+        <li><a routerLink="/privacy">Privacy Policy</a></li>
+        <li><a routerLink="/subscribe">Newsletter Alerts</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footerBottom">
+    <p>&copy; {{ currentYear }} Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.</p>
+    <p>Powered by CNN</p>
+  </div>
+</footer>

@@ -1,0 +1,100 @@
+<div class="authorDashboard">
+  <div class="dashboardHeader">
+    <div>
+      <h1>Author Studio</h1>
+      <p>Create, manage, and submit news stories for editorial review.</p>
+    </div>
+    <a routerLink="/author/studio" class="createNewBtn">
+      + Create New Article
+    </a>
+  </div>
+
+  <!-- Auto-dismissing Notification Banner -->
+  @if (statusMessage(); as msg) {
+    <div [class]="'notificationBanner ' + (msg.isError ? 'errorBanner' : 'successBanner')">
+      {{ msg.text }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="dashboardLoading">Loading your articles...</div>
+  } @else if (articles().length === 0) {
+    <div class="noArticlesState">
+      <p>You haven't written any stories yet.</p>
+      <a routerLink="/author/studio" class="createNewBtn" style="margin-top: 16px; display: inline-block;">
+        Write Your First Story
+      </a>
+    </div>
+  } @else {
+    <div class="articlesTableWrapper">
+      <table class="articlesTable">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (article of articles(); track article.id) {
+            <tr>
+              <td class="titleCell">
+                <a [routerLink]="['/articles', article.slug]">{{ article.title }}</a>
+              </td>
+              <td>{{ article.categoryName || 'Uncategorized' }}</td>
+              <td>
+                <span [class]="'statusPill ' + article.status.toLowerCase()">
+                  {{ article.status }}
+                </span>
+              </td>
+              <td>{{ article.createdAt ? (article.createdAt | date) : '' }}</td>
+              <td class="actionCell">
+                <a [routerLink]="['/articles/preview', article.id]" class="previewBtn" style="background: #111; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: 700; margin-right: 6px;">
+                  Preview
+                </a>
+                <a [routerLink]="['/author/studio']" [queryParams]="{id: article.id}" class="editBtn">
+                  Edit
+                </a>
+                <button (click)="handleDeleteClick(article)" class="deleteBtn">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- BEAUTIFUL ARTICLE DELETION CONFIRMATION MODAL -->
+  @if (articleToDelete(); as targetArticle) {
+    <div class="modalOverlay">
+      <div class="modalCard">
+        <div class="modalHeader">
+          <h4>Confirm Article Deletion</h4>
+        </div>
+        <div class="modalBody">
+          <p>Are you sure you want to delete this article? (<strong style="color: #111;">{{ targetArticle.title }}</strong>)</p>
+        </div>
+        <div class="modalFooter">
+          <button
+            type="button"
+            (click)="articleToDelete.set(null)"
+            class="modalCancelBtn"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="handleConfirmDelete()"
+            class="modalConfirmBtn"
+          >
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

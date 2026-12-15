@@ -1,0 +1,98 @@
+@if (loading()) {
+<div class="articleLoading">Loading story...</div>
+} @else if (error() || !article()) {
+<div class="articleErrorContainer">
+    <h2>Article Not Found</h2>
+    <p>{{ error() || 'The story you are looking for may have been removed or is still in review.' }}</p>
+    <a routerLink="/" class="backHomeBtn">Back to Home</a>
+</div>
+} @else {
+<main class="articleDetailContainer">
+    <!-- Article Header -->
+    <div class="articleHeaderSection">
+        @if (article()?.categoryName; as catName) {
+        <span class="articleCategoryBadge">{{ catName }}</span>
+        }
+        <h1>{{ article()?.title }}</h1>
+        <div class="articleAuthorBar">
+            <div class="authorInfo">
+                <div class="articleAuthorMeta">
+                    @if (article()?.authorImageUrl; as authorImg) {
+                    <img [src]="authorImg" [alt]="article()?.authorUsername || 'Author'" class="articleAuthorAvatar" />
+                    }
+                    <span class="authorName">By {{ article()?.authorUsername || 'CNN Editorial' }}</span>
+                </div>
+                <span class="publishDate">
+                    {{ article()?.publishedAt ? (article()?.publishedAt | date:'medium') : '' }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cover Image -->
+    @if (article()?.coverImageUrl; as coverImg) {
+    <div class="articleCoverWrapper">
+        <img [src]="coverImg" [alt]="article()?.title"
+            (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000&auto=format&fit=crop'" />
+    </div>
+    }
+
+    <!-- Main Body Content -->
+    <div class="articleBodyContent" [innerHTML]="article()?.content"></div>
+
+    <!-- Comments Section -->
+    <section class="commentsSection">
+        <h3>Discussion ({{ comments().length }})</h3>
+
+        <!-- Add Comment Form -->
+        <form (submit)="handleAddComment($event)" class="commentForm">
+            <textarea rows="3" [ngModel]="newComment()" (ngModelChange)="newComment.set($event)" name="newComment"
+                [placeholder]="api.isAuthenticated() ? 'What do you think? Leave a comment...' : 'Log in to join the conversation...'"
+                [disabled]="commentLoading()"></textarea>
+            <button type="submit" [disabled]="commentLoading() || !newComment().trim()">
+                {{ commentLoading() ? 'Posting...' : 'Post Comment' }}
+            </button>
+        </form>
+
+        <!-- Comment List -->
+        <div class="commentsList">
+            @if (comments().length === 0) {
+            <p class="noComments">No comments yet. Be the first to share your thoughts!</p>
+            } @else {
+            @for (comment of comments(); track comment.id) {
+            <div class="commentCard">
+                <div class="commentHeader">
+                    <span class="commentAuthor">{{ comment.username || 'Anonymous' }}</span>
+                    <span class="commentDate">
+                        {{ comment.createdAt ? (comment.createdAt | date:'shortDate') : '' }}
+                    </span>
+                </div>
+                <p class="commentText">{{ comment.content }}</p>
+            </div>
+            }
+            }
+        </div>
+    </section>
+
+    <!-- Authentication Required Modal -->
+    @if (showLoginModal()) {
+    <div class="modalOverlay" (click)="showLoginModal.set(false)">
+        <div class="modalCard" (click)="$event.stopPropagation()">
+            <div class="modalHeader">
+                <h3>Authentication Required</h3>
+                <button class="closeModalBtn" (click)="showLoginModal.set(false)">&times;</button>
+            </div>
+            <p>Please log in to leave a comment and join the conversation. You will stay right on this page.</p>
+            <div class="modalActions">
+                <button class="cancelBtn" (click)="showLoginModal.set(false)">
+                    Cancel
+                </button>
+                <button class="loginRedirectBtn" (click)="navigateToLogin()">
+                    Log In Now
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</main>
+}

@@ -1,0 +1,143 @@
+.analyticsContainer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.analyticsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.analyticsHeader h1 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+.analyticsHeader p {
+    color: var(--text-muted, #555);
+    font-size: 14px;
+}
+
+.backAdminBtn {
+    background: #111;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.metricCard {
+    background: #fff;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.metricCard h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #777;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.metricValue {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text-main, #111);
+    margin-bottom: 6px;
+}
+
+.metricSub {
+    font-size: 12px;
+    color: #666;
+}
+
+.sectionBlock {
+    margin-bottom: 40px;
+}
+
+.sectionBlock h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.growthGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.growthCard {
+    background: #f9f9f9;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+}
+
+.growthLabel {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.growthValue {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--cnn-red, #cc0000);
+}
+
+.categoryBreakdownGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.categoryBarCard {
+    background: #fff;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.catName {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.catCountBadge {
+    background: #111;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.analyticsLoading,
+.analyticsErrorContainer {
+    text-align: center;
+    padding: 80px 20px;
+}

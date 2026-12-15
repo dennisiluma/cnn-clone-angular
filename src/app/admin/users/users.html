@@ -1,0 +1,151 @@
+@if (loading()) {
+<div class="adminLoading">Loading User & Role Management...</div>
+} @else {
+<div class="adminContainer">
+    <div class="adminHeaderSection">
+        <div class="adminTitleGroup">
+            <h1>User & Role Management</h1>
+            <p>Inspect registered platform accounts, filter by user roles, and manage access permissions.</p>
+        </div>
+        <div>
+            <a routerLink="/admin" class="backHubBtn">
+                ← Back to Command Center
+            </a>
+        </div>
+    </div>
+
+    @if (statusMessage(); as msg) {
+    <div [class]="'notificationBanner ' + (msg.isError ? 'errorBanner' : 'successBanner')">
+        {{ msg.text }}
+    </div>
+    }
+
+    <!-- SECTION 1: ROLE ASSIGNMENT & REVOCATION CONTROLS -->
+    <div class="adminSection">
+        <div class="sectionHeader">
+            <h3>Access Permission Controls</h3>
+        </div>
+        <div class="categoryManagementGrid" style="align-items: start;">
+            <!-- Assign Role Form -->
+            <form (submit)="handleAddRole($event)" class="adminFormCard">
+                <h4>Assign Role to User</h4>
+                <div class="formGroup">
+                    <label>Username or Email</label>
+                    <input type="text" [ngModel]="targetIdentifier()" (ngModelChange)="targetIdentifier.set($event)"
+                        name="targetIdentifierAdd" placeholder="Enter user's username or email..." required />
+                </div>
+                <div class="formGroup">
+                    <label>Role to Assign</label>
+                    <select [ngModel]="targetRole()" (ngModelChange)="targetRole.set($event)" name="targetRoleAdd">
+                        <option value="AUTHOR">AUTHOR</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="USER">USER</option>
+                    </select>
+                </div>
+                <button type="submit" class="adminSubmitBtn">Assign Role</button>
+            </form>
+
+            <!-- Revoke Role Form -->
+            <form (submit)="handleTriggerRemoveRole($event)" class="adminFormCard">
+                <h4>Revoke Role from User</h4>
+                <div class="formGroup">
+                    <label>Username or Email</label>
+                    <input type="text" [ngModel]="targetIdentifier()" (ngModelChange)="targetIdentifier.set($event)"
+                        name="targetIdentifierRevoke" placeholder="Enter user's username or email..." required />
+                </div>
+                <div class="formGroup">
+                    <label>Role to Revoke</label>
+                    <select [ngModel]="targetRole()" (ngModelChange)="targetRole.set($event)" name="targetRoleRevoke">
+                        <option value="AUTHOR">AUTHOR</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="USER">USER</option>
+                    </select>
+                </div>
+                <button type="submit" class="deleteItemBtn"
+                    style="padding: 10px 20px; font-weight: 700; cursor: pointer; width: 100%;">
+                    Revoke Role
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECTION 2: REGISTERED USERS DIRECTORY WITH FILTER -->
+    <div class="adminSection">
+        <div class="sectionHeader"
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <h3>Registered Users Directory ({{ users().length }})</h3>
+            <div class="filterGroup" style="display: flex; gap: 8px; align-items: center;">
+                <label style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Filter Role:</label>
+                <select [ngModel]="roleFilter()" (ngModelChange)="onRoleFilterChange($event)" name="roleFilter"
+                    style="padding: 8px 12px; border-radius: 4px; border: 1px solid #ccc; background: #fff; font-weight: 600;">
+                    <option value="">Everybody (All)</option>
+                    <option value="ADMIN">ADMIN</option>
+                    <option value="AUTHOR">AUTHOR</option>
+                    <option value="USER">USER</option>
+                </select>
+            </div>
+        </div>
+
+        @if (users().length === 0) {
+        <div class="emptyStateCard">No users found matching the selected role criteria.</div>
+        } @else {
+        <div class="adminTableWrapper">
+            <table class="adminTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Provider</th>
+                        <th>Assigned Roles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (u of users(); track u.id) {
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td><strong>{{ u.username }}</strong></td>
+                        <td>{{ u.email }}</td>
+                        <td>{{ u.provider }}</td>
+                        <td>
+                            <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                                @for (r of u.roles; track r) {
+                                <span class="roleBadge"
+                                    style="background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">
+                                    {{ r }}
+                                </span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+
+    <!-- CONFIRMATION MODAL FOR REVOCATION -->
+    @if (showRemoveModal()) {
+    <div class="modalOverlay">
+        <div class="modalCard">
+            <div class="modalHeader">
+                <h4>Confirm Role Revocation</h4>
+            </div>
+            <div class="modalBody">
+                <p>Are you sure you want to remove role <strong style="color: #cc0000;">{{ targetRole() }}</strong> from
+                    <strong style="color: #111;">{{ targetIdentifier() }}</strong>?</p>
+            </div>
+            <div class="modalFooter">
+                <button type="button" (click)="showRemoveModal.set(false)" class="modalCancelBtn">
+                    Cancel
+                </button>
+                <button type="button" (click)="handleConfirmRemoveRole()" class="modalConfirmBtn">
+                    Yes, Revoke
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}

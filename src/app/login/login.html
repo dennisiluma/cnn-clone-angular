@@ -1,0 +1,40 @@
+<div class="authContainer">
+    <div class="authCard">
+        <div class="authHeader">
+            <h2>Log In</h2>
+            <p>Access breaking news, subscriber features, and account management.</p>
+        </div>
+
+        @if (error()) {
+        <div class="authError">{{ error() }}</div>
+        }
+
+        <form (submit)="handleSubmit($event)" class="authForm">
+            <div class="formGroup">
+                <label for="emailOrUsername">Email or Username</label>
+                <input type="text" id="emailOrUsername" name="emailOrUsername" required [ngModel]="emailOrUsername()"
+                    (ngModelChange)="emailOrUsername.set($event)" placeholder="enter email or username" />
+            </div>
+
+            <div class="formGroup">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required [ngModel]="password()"
+                    (ngModelChange)="password.set($event)" placeholder="••••••••" />
+            </div>
+
+            <div class="formActions">
+                <a routerLink="/forgot-password" class="forgotLink">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="submitBtn" [disabled]="loading()">
+                {{ loading() ? 'Logging in...' : 'Log In' }}
+            </button>
+        </form>
+
+        <div class="authFooter">
+            Don't have an account? <a routerLink="/register">Sign Up</a>
+        </div>
+    </div>
+</div>

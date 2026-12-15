@@ -1,0 +1,90 @@
+@if (loading()) {
+<div class="adminLoading">Loading Newsletter Subscribers...</div>
+} @else {
+<div class="adminContainer">
+    <div class="adminHeaderSection">
+        <div class="adminTitleGroup">
+            <h1>Newsletter Subscribers</h1>
+            <p>Manage active email alert subscribers and subscriber list status</p>
+        </div>
+        <div>
+            <a routerLink="/admin" class="backHubBtn">
+                ← Back to Command Center
+            </a>
+        </div>
+    </div>
+
+    @if (statusMessage(); as msg) {
+    <div [class]="'notificationBanner ' + (msg.isError ? 'errorBanner' : 'successBanner')">
+        {{ msg.text }}
+    </div>
+    }
+
+    <div class="adminSection">
+        <div class="sectionHeader">
+            <h3>Active Subscribers Directory ({{ subscribers().length }})</h3>
+        </div>
+
+        @if (subscribers().length === 0) {
+        <div class="emptyStateCard">No active newsletter subscribers recorded yet.</div>
+        } @else {
+        <div class="adminTableWrapper">
+            <table class="adminTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email Address</th>
+                        <th>Status</th>
+                        <th>Subscribed Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (sub of subscribers(); track sub.id) {
+                    <tr>
+                        <td>{{ sub.id }}</td>
+                        <td><strong>{{ sub.email }}</strong></td>
+                        <td>
+                            <span [class]="'statusPill ' + (sub.active ? 'published' : 'draft')">
+                                {{ sub.active ? 'ACTIVE' : 'INACTIVE' }}
+                            </span>
+                        </td>
+                        <td>{{ sub.createdAt ? (sub.createdAt | date) : 'N/A' }}</td>
+                        <td>
+                            <button (click)="handleUnsubscribeClick(sub)" class="deleteItemBtn"
+                                style="padding: 6px 12px; font-size: 12px;">
+                                Unsubscribe
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+
+    <!-- CONFIRMATION MODAL FOR UNSUBSCRIBING -->
+    @if (subscriberToUnsubscribe(); as targetSub) {
+    <div class="modalOverlay">
+        <div class="modalCard">
+            <div class="modalHeader">
+                <h4>Confirm Unsubscription</h4>
+            </div>
+            <div class="modalBody">
+                <p>Are you sure you want to unsubscribe <strong style="color: #111;">{{ targetSub.email }}</strong> from
+                    newsletter alerts?</p>
+            </div>
+            <div class="modalFooter">
+                <button type="button" (click)="subscriberToUnsubscribe.set(null)" class="modalCancelBtn">
+                    Cancel
+                </button>
+                <button type="button" (click)="handleConfirmUnsubscribe()" class="modalConfirmBtn">
+                    Yes, Unsubscribe
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}

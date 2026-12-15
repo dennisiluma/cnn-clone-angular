@@ -1,0 +1,273 @@
+.navbar {
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+    position: sticky;
+    top: 0;
+    background: var(--white, #ffffff);
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.logo {
+    font-size: 32px !important;
+    font-weight: 900;
+    color: var(--cnn-red, #cc0000) !important;
+    padding: 4px 14px;
+    letter-spacing: 2px !important;
+    font-family: Impact, sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1;
+    border-radius: 2px;
+}
+
+/* ==========================================
+   Mobile Hamburger Menu Button
+   ========================================== */
+.mobileMenuToggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.hamburgerLine {
+    width: 100%;
+    height: 3px;
+    background-color: #111111;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================
+   Navigation Actions (Mobile Drawer - Left Slide)
+   ========================================== */
+.navActions {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 280px;
+    max-width: 80vw;
+    height: calc(100vh - 65px);
+    background: var(--white, #ffffff);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 24px;
+    gap: 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 4px 10px 20px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    display: flex;
+    z-index: 999;
+}
+
+.navActions.mobileOpen {
+    transform: translateX(0);
+}
+
+.navLink,
+.profileLink,
+.topBar a {
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #333333;
+    transition: color 0.2s;
+    background: none;
+    padding: 0;
+}
+
+.navLink:hover,
+.profileLink:hover,
+.topBar a:hover {
+    color: var(--cnn-red, #cc0000);
+}
+
+.activeNavLink {
+    color: var(--cnn-red, #cc0000) !important;
+    font-weight: 700;
+}
+
+.authGroup,
+.guestGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+/* Auth links & buttons */
+.logoutBtn,
+.btnLogin,
+.btnRegister {
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s;
+}
+
+.logoutBtn {
+    background-color: #a00000;
+    color: #ffffff !important;
+    padding: 8px 15px;
+    font-size: 13px !important;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logoutBtn:hover {
+    background-color: #800000;
+}
+
+.logoutBtn:active {
+    transform: translateY(1px);
+}
+
+.btnLogin {
+    color: #333333;
+}
+
+.btnLogin:hover {
+    color: var(--cnn-red, #cc0000);
+}
+
+.btnRegister {
+    color: var(--cnn-red, #cc0000);
+    font-weight: 700;
+}
+
+.btnRegister:hover {
+    color: #a00000;
+}
+
+/* ==========================================
+   Sub-Navigation (Categories Scroll)
+   ========================================== */
+.subNav {
+    display: flex;
+    gap: 24px;
+    padding: 0 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid var(--border-color, #e0e0e0);
+    -webkit-overflow-scrolling: touch;
+}
+
+.subNav::-webkit-scrollbar {
+    display: none;
+}
+
+.subNav a {
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted, #555555);
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    text-decoration: none;
+}
+
+.subNav a:hover {
+    color: var(--cnn-red, #cc0000);
+    border-bottom-color: var(--cnn-red, #cc0000);
+}
+
+/* ==========================================
+   Desktop Viewport (768px and up)
+   ========================================== */
+@media (min-width: 768px) {
+    .mobileMenuToggle {
+        display: none;
+    }
+
+    .topBar {
+        padding: 18px 32px;
+    }
+
+    .logo {
+        font-size: 42px !important;
+        padding: 6px 18px;
+    }
+
+    .navActions {
+        position: static;
+        height: auto;
+        width: auto;
+        max-width: none;
+        background: transparent;
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+        gap: 24px;
+        transform: none;
+        box-shadow: none;
+        overflow-y: visible;
+    }
+
+    .authGroup,
+    .guestGroup {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        gap: 18px;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .navLink,
+    .profileLink,
+    .topBar a {
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .logoutBtn,
+    .btnLogin,
+    .btnRegister {
+        font-size: 15px;
+        width: auto;
+        text-align: center;
+    }
+
+    .subNav {
+        padding: 0 32px;
+        gap: 32px;
+    }
+}

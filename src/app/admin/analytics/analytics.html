@@ -1,0 +1,83 @@
+@if (loading()) {
+<div class="analyticsLoading">Crunching platform metrics and statistics...</div>
+} @else if (error() || !stats()) {
+<div class="analyticsErrorContainer">
+    <h2>Access Restricted or Error</h2>
+    <p>{{ error() || 'Unable to fetch analytics data.' }}</p>
+    <a routerLink="/admin" class="backAdminBtn">Return to Command Center</a>
+</div>
+} @else {
+<div class="analyticsContainer">
+    <div class="analyticsHeader">
+        <div>
+            <h1>Platform Analytics & Statistics</h1>
+            <p>Real-time telemetry, user acquisition averages, and category distribution metrics.</p>
+        </div>
+        <a routerLink="/admin" class="backAdminBtn">← Back to Dashboard</a>
+    </div>
+
+    <!-- Top Summary Metric Cards -->
+    <div class="metricsGrid">
+        <div class="metricCard">
+            <h3>Total Users</h3>
+            <p class="metricValue">{{ stats()?.totalUsers }}</p>
+            <span class="metricSub">Admins: {{ stats()?.totalAdmins }} | Authors: {{ stats()?.totalAuthors }}</span>
+        </div>
+
+        <div class="metricCard">
+            <h3>Total Articles</h3>
+            <p class="metricValue">{{ stats()?.totalArticles }}</p>
+            <span class="metricSub">Published: {{ stats()?.publishedArticles }} | Drafts: {{ stats()?.draftArticles
+                }}</span>
+        </div>
+
+        <div class="metricCard">
+            <h3>Community Comments</h3>
+            <p class="metricValue">{{ stats()?.totalComments }}</p>
+            <span class="metricSub">Active discussions</span>
+        </div>
+
+        <div class="metricCard">
+            <h3>Newsletter Subscribers</h3>
+            <p class="metricValue">{{ stats()?.totalSubscribers }}</p>
+            <span class="metricSub">Active alert recipients</span>
+        </div>
+    </div>
+
+    <!-- User Acquisition Averages Section -->
+    <div class="sectionBlock">
+        <h2>User Growth & Acquisition Averages</h2>
+        <div class="growthGrid">
+            <div class="growthCard">
+                <span class="growthLabel">Avg. New Users / Day</span>
+                <span class="growthValue">{{ stats()?.averageNewUsersPerDay }}</span>
+            </div>
+            <div class="growthCard">
+                <span class="growthLabel">Avg. New Users / Week</span>
+                <span class="growthValue">{{ stats()?.averageNewUsersPerWeek }}</span>
+            </div>
+            <div class="growthCard">
+                <span class="growthLabel">Avg. New Users / Month</span>
+                <span class="growthValue">{{ stats()?.averageNewUsersPerMonth }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Breakdown Section -->
+    <div class="sectionBlock">
+        <h2>Articles Breakdown by Category</h2>
+        <div class="categoryBreakdownGrid">
+            @if (getCategoryEntries().length === 0) {
+            <p class="noData">No categories or articles recorded yet.</p>
+            } @else {
+            @for (entry of getCategoryEntries(); track entry[0]) {
+            <div class="categoryBarCard">
+                <span class="catName">{{ entry[0] }}</span>
+                <div class="catCountBadge">{{ entry[1] }} {{ entry[1] === 1 ? 'Article' : 'Articles' }}</div>
+            </div>
+            }
+            }
+        </div>
+    </div>
+</div>
+}

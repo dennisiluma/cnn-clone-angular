@@ -1,0 +1,119 @@
+@if (loading()) {
+<div class="profileLoading">Loading your profile...</div>
+} @else if (error() || !profile()) {
+<div class="profileErrorContainer">
+    <h2>Session Expired or Unauthorized</h2>
+    <p>{{ error() || 'Please log in to view your profile.' }}</p>
+    <a routerLink="/login" class="loginRedirectBtn">Log In</a>
+</div>
+} @else {
+<div class="profileContainer">
+    <!-- Profile Header Banner -->
+    <div class="profileHeaderCard">
+        <div class="avatarSection">
+            <div class="avatarWrapper" (click)="triggerFileInput()" title="Click to change profile picture">
+                <img [src]="profile()?.profilePictureUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop'"
+                    [alt]="profile()?.username" />
+                <div class="avatarOverlay">
+                    <span>{{ uploadingImage() ? 'Uploading...' : 'Edit' }}</span>
+                </div>
+            </div>
+            <input type="file" #fileInput (change)="handleFileChange($event)" accept="image/*" style="display: none;" />
+        </div>
+
+        <div class="profileInfoText">
+            <h1>{{ profile()?.username }}</h1>
+            <p class="profileEmail">{{ profile()?.email }}</p>
+            <div class="roleBadges">
+                @for (role of profile()?.roles; track role) {
+                <span class="roleBadge">{{ role }}</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Navigation Tabs -->
+    <div class="profileTabs">
+        @if (isUserAuthor()) {
+        <button [class]="'tabBtn ' + (activeTab() === 'articles' ? 'active' : '')" (click)="activeTab.set('articles')">
+            My Articles ({{ myArticles().length }})
+        </button>
+        }
+        <button [class]="'tabBtn ' + (activeTab() === 'security' ? 'active' : '')" (click)="activeTab.set('security')">
+            Security & Password
+        </button>
+    </div>
+
+    <!-- Tab Content: My Articles -->
+    @if (isUserAuthor() && activeTab() === 'articles') {
+    <div class="tabContent">
+        <div class="tabContentHeader">
+            <h3>Your Submissions & Stories</h3>
+            <a routerLink="/author/studio" class="createArticleBtn">
+                + Write New Article
+            </a>
+        </div>
+
+        @if (myArticles().length === 0) {
+        <div class="noArticlesBox">
+            <p>You haven't written any articles yet.</p>
+        </div>
+        } @else {
+        <div class="myArticlesList">
+            @for (article of myArticles(); track article.id) {
+            <div class="myArticleCard">
+                <div class="myArticleDetails">
+                    <div class="articleMetaRow">
+                        @if (article.categoryName) {
+                        <span class="catTag">{{ article.categoryName }}</span>
+                        }
+                        <span [class]="'statusTag ' + article.status.toLowerCase()">{{ article.status }}</span>
+                    </div>
+                    <h4>
+                        <a [routerLink]="['/articles', article.slug]">
+                            {{ article.title }}
+                        </a>
+                    </h4>
+                    <span class="dateTag">Created: {{ article.createdAt ? (article.createdAt | date) : '' }}</span>
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+    }
+
+    <!-- Tab Content: Security & Password -->
+    @if (!isUserAuthor() || activeTab() === 'security') {
+    <div class="tabContent">
+        <div class="tabContentHeader">
+            <h3>Change Password</h3>
+        </div>
+
+        <form (submit)="handlePasswordChange($event)" class="passwordForm">
+            @if (passwordMessage().text; as msgText) {
+            <div [class]="passwordMessage().isError ? 'authError' : 'authSuccess'">
+                {{ msgText }}
+            </div>
+            }
+
+            <div class="formGroup">
+                <label>Current Password</label>
+                <input type="password" [ngModel]="oldPassword()" (ngModelChange)="oldPassword.set($event)"
+                    name="oldPassword" required placeholder="Enter current password" />
+            </div>
+
+            <div class="formGroup">
+                <label>New Password</label>
+                <input type="password" [ngModel]="newPassword()" (ngModelChange)="newPassword.set($event)"
+                    name="newPassword" required placeholder="Enter new password (min 6 characters)" />
+            </div>
+
+            <button type="submit" class="submitBtn" [disabled]="passwordLoading()">
+                {{ passwordLoading() ? 'Updating Password...' : 'Update Password' }}
+            </button>
+        </form>
+    </div>
+    }
+</div>
+}

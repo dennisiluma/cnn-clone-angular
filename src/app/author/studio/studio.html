@@ -1,0 +1,67 @@
+@if (fetching()) {
+<div class="editorLoading">Loading article editor...</div>
+} @else {
+<div class="editorContainer">
+    <div class="editorHeader">
+        <h1>{{ editId() ? 'Edit Article' : 'Write New Article' }}</h1>
+    </div>
+
+    @if (statusMessage(); as msg) {
+    <div [class]="'notificationBanner ' + (msg.isError ? 'errorBanner' : 'successBanner')">
+        {{ msg.text }}
+    </div>
+    }
+
+    <form (submit)="handleSubmit($event)" class="editorForm">
+        <div class="formGroup">
+            <label>Article Title</label>
+            <input type="text" [ngModel]="title()" (ngModelChange)="title.set($event)" name="title"
+                placeholder="Enter a compelling headline..." required />
+        </div>
+
+        <div class="formGroup">
+            <label>Category</label>
+            <select [ngModel]="categoryId()" (ngModelChange)="categoryId.set($event)" name="categoryId" required>
+                <option value="">Select Category</option>
+                @for (cat of categories(); track cat.id) {
+                <option [value]="cat.id">
+                    {{ cat.name }}
+                </option>
+                }
+            </select>
+        </div>
+
+        <div class="formGroup">
+            <label>Cover Image (Main Banner)</label>
+            @if (coverImagePreview() && !coverImageFile()) {
+            <div class="coverPreview">
+                <img [src]="coverImagePreview()" alt="Cover Preview" />
+            </div>
+            }
+            <input type="file" accept="image/*" (change)="handleCoverImageChange($event)" />
+        </div>
+
+        <div class="formGroup">
+            <div class="editorToolbarLabelRow">
+                <label>Article Content</label>
+                <button type="button" class="insertImageBtn" (click)="triggerInlineImageUpload()">
+                    📷 Insert Image in Middle
+                </button>
+                <input type="file" #inlineImageInput (change)="handleInlineImageUpload($event)" accept="image/*"
+                    style="display: none;" />
+            </div>
+
+            <div class="editorContentArea">
+                <quill-editor [(ngModel)]="htmlContent" name="htmlContent"
+                    style="height: 300px; display: block;"></quill-editor>
+            </div>
+        </div>
+
+        <div class="formFooterActions" style="margin-top: 50px;">
+            <button type="submit" class="publishActionBtn" [disabled]="loading()">
+                {{ loading() ? 'Saving Story...' : (editId() ? 'Update Article' : 'Submit for Editorial Review') }}
+            </button>
+        </div>
+    </form>
+</div>
+}

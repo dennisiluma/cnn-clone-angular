@@ -1,0 +1,172 @@
+/* Container centering for all auth forms */
+.authContainer {
+    min-height: calc(85vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background-color: var(--bg-light, #f4f4f4);
+}
+
+/* Card container layout */
+.authCard {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white, #ffffff);
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Header styling */
+.authHeader {
+    margin-bottom: 24px;
+}
+
+.authHeader h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main, #111111);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.authHeader p {
+    font-size: 14px;
+    color: var(--text-muted, #555555);
+    line-height: 1.4;
+}
+
+/* Form controls */
+.authForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.formGroup label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main, #111111);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.formGroup input {
+    padding: 12px 14px;
+    font-size: 14px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 4px;
+    outline: none;
+    background-color: #ffffff;
+    color: var(--text-main, #111111);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formGroup input:focus {
+    border-color: var(--cnn-red, #cc0000);
+    box-shadow: 0 0 0 2px rgba(204, 0, 0, 0.1);
+}
+
+/* Styled input specifically for the 5-character reset code */
+.formGroup input.codeInputs,
+.formGroup input[name="code"] {
+    letter-spacing: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Action links (e.g. Forgot Password) */
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -6px;
+}
+
+.forgotLink {
+    font-size: 13px;
+    color: var(--cnn-red, #cc0000);
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.forgotLink:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Submit button */
+.submitBtn {
+    margin-top: 8px;
+    padding: 12px;
+    background-color: var(--cnn-red, #cc0000);
+    color: var(--white, #ffffff);
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submitBtn:hover {
+    background-color: #a00000;
+}
+
+.submitBtn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Error and Success banners */
+.authError {
+    background-color: #ffe6e6;
+    color: #cc0000;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    border-left: 4px solid #cc0000;
+    font-weight: 500;
+}
+
+.authSuccess {
+    background-color: #e6ffe6;
+    color: #008000;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    border-left: 4px solid #008000;
+    font-weight: 500;
+}
+
+/* Footer link section */
+.authFooter {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #e0e0e0);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted, #555555);
+}
+
+.authFooter a {
+    color: var(--cnn-red, #cc0000);
+    font-weight: 700;
+    transition: opacity 0.2s;
+}
+
+.authFooter a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}

@@ -1,0 +1,65 @@
+<header class="navbar">
+    <div class="topBar">
+        <a routerLink="/" class="logo" (click)="closeMenu()">CNN</a>
+
+        <!-- Mobile Hamburger Menu Toggle Button -->
+        <button class="mobileMenuToggle" (click)="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+            <span class="hamburgerLine" [class.open]="mobileMenuOpen"></span>
+            <span class="hamburgerLine" [class.open]="mobileMenuOpen"></span>
+            <span class="hamburgerLine" [class.open]="mobileMenuOpen"></span>
+        </button>
+
+        <!-- Navigation Actions Drawer -->
+        <div class="navActions" [class.mobileOpen]="mobileMenuOpen">
+            <a routerLink="/" routerLinkActive="activeNavLink" [routerLinkActiveOptions]="{exact: true}"
+                class="navLink">
+                Home
+            </a>
+
+            @if (isAdmin) {
+            <a routerLink="/admin" routerLinkActive="activeNavLink" class="navLink">
+                ⚙️ Admin
+            </a>
+            }
+
+            @if (isAuthor) {
+            <a routerLink="/author" routerLinkActive="activeNavLink" class="navLink">
+                ✍️ My Articles
+            </a>
+            }
+
+            @if (isAuth) {
+            <div class="authGroup">
+                <!-- Notification Bell Component slot can be placed here -->
+                 <a routerLink="/notifications" routerLinkActive="activeNavLink" class="navLink notifLink"
+                    (click)="closeMenu()">
+                    🔔
+                    @if (unreadCount > 0) {
+                    <span class="notifBadge">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+                    }
+                </a>
+                
+                <a routerLink="/profile" routerLinkActive="activeNavLink" class="navLink">
+                    Profile
+                </a>
+                <button (click)="handleLogout()" class="logoutBtn">
+                    Log Out
+                </button>
+            </div>
+            } @else {
+            <div class="guestGroup">
+                <a routerLink="/login" class="btnLogin">Log In</a>
+                <a routerLink="/register" class="btnRegister">Register</a>
+            </div>
+            }
+        </div>
+    </div>
+
+    <nav class="subNav">
+        @for (cat of categories; track cat.id) {
+        <a routerLink="/" [queryParams]="{category: cat.name}">
+            {{ cat.name }}
+        </a>
+        }
+    </nav>
+</header>
